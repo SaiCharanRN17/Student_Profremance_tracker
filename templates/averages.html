@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Class Averages</h2>
+{% if overall is not none %}
+  <p><strong>Overall average (all subjects):</strong> {{ '%.2f'|format(overall) }}</p>
+{% else %}
+  <p>No grades recorded yet.</p>
+{% endif %}
+
+{% if subject_avgs %}
+  <h3>By Subject</h3>
+  <table>
+    <thead><tr><th>Subject</th><th>Average</th></tr></thead>
+    <tbody>
+      {% for subj, avg in subject_avgs.items() %}
+        <tr><td>{{ subj }}</td><td>{{ '%.2f'|format(avg) }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+{% endblock %}

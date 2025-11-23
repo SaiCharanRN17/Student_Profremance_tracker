@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Student: {{ student.name }}</h2>
+<p><strong>Roll:</strong> {{ student.roll_number }}</p>
+
+<h3>Grades</h3>
+{% if student.grades %}
+  <table>
+    <thead><tr><th>Subject</th><th>Grade</th></tr></thead>
+    <tbody>
+    {% for subj, grade in student.grades.items() %}
+      <tr><td>{{ subj }}</td><td>{{ '%.2f'|format(grade) }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p><strong>Average:</strong> {{ '%.2f'|format(student.average()) }}</p>
+{% else %}
+  <p>No grades yet. <a href="{{ url_for('add_grade', student_id=student.id) }}">Add a grade</a>.</p>
+{% endif %}
+{% endblock %}

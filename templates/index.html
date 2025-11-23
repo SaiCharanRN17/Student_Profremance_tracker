@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Students</h2>
+{% if students %}
+  <table>
+    <thead><tr><th>#</th><th>Name</th><th>Roll</th><th>Average</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for s in students %}
+      <tr>
+        <td>{{ s.id }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.roll_number }}</td>
+        <td>{{ '%.2f'|format(s.average()) if s.average() is not none else 'N/A' }}</td>
+        <td>
+          <a href="{{ url_for('view_student', student_id=s.id) }}">View</a> |
+          <a href="{{ url_for('add_grade', student_id=s.id) }}">Add Grade</a>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>No students yet. <a href="{{ url_for('add_student') }}">Add one</a>.</p>
+{% endif %}
+{% endblock %}
